@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Percabangan - Kalkulator</title>
+</head>
+<body>
+<script>
+ 
+
+const angka1 = parseFloat(prompt("Masukkan angka pertama:"));
+const angka2 = parseFloat(prompt("Masukkan angka kedua:"));
+const operator = prompt("Masukkan operator (+, -, *, /, %):");
+
+let hasil;
+
+switch (operator) {
+    case "+":
+        hasil = angka1 + angka2;
+        alert(angka1 + " + " + angka2 + " = " + hasil);
+        break;
+    case "-":
+        hasil = angka1 - angka2;
+        alert(angka1 + " - " + angka2 + " = " + hasil);
+        break;
+    case "*":
+        hasil = angka1 * angka2;
+        alert(angka1 + " * " + angka2 + " = " + hasil);
+        break;
+    case "/":
+        if (angka2 === 0) {
+            alert("Error: pembagian dengan nol tidak bisa dilakukan!");
+        } else {
+            hasil = angka1 / angka2;
+            alert(angka1 + " / " + angka2 + " = " + hasil);
+        }
+        break;
+    case "%":
+        if (angka2 === 0) {
+            alert("Error: modulus dengan nol tidak bisa dilakukan!");
+        } else {
+            hasil = angka1 % angka2;
+            alert(angka1 + " % " + angka2 + " = " + hasil);
+        }
+        break;
+    default:
+        alert("Operator tidak valid! Gunakan salah satu: +, -, *, /, %");
+}
+</script>
+</body>
+</html>

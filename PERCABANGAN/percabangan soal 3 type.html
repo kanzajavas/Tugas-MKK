@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<script>
+//Easy 
+
+//Nomor 1
+{
+    const nilai = parseInt(prompt("Masukkan nilai:"));
+    if (nilai % 2 == 1) {
+        alert("ganjil");
+    } else {
+        alert("genap");
+    }
+}
+
+//Nomor 2
+{
+    const nilai = parseInt(prompt("Masukkan nilai:"));
+    if (nilai >= 0) {
+        alert("positif");
+    } else {
+        alert("negatif");
+    }
+}
+
+// Nomor 3
+{
+    const x = parseInt(prompt("masukkan angka anda"));
+    const y = parseInt(prompt("masukkan nilai kedua anda"));
+    if (x > y) {
+        alert("lebih besar");
+    } else if (x < y) {
+        alert("lebih kecil");
+    } else {
+        alert("sama saja");
+    }
+}
+
+//Nomor 4
+{
+    const a = parseInt(prompt("Masukkan nilai a:"));
+    const b = parseInt(prompt("Masukkan nilai b:"));
+    if (a % b == 0) {
+        alert(a + " adalah kelipatan " + b);
+    } else {
+        alert(a + " bukan kelipatan " + b);
+    }
+}
+
+//Nomor 5
+{
+    const no_hari = parseInt(prompt("Nomor 5 - Masukkan nomor hari:"));
+    if (no_hari == 1) {
+        alert("MINGGU");
+    } else if (no_hari == 2) {
+        alert("SENIN");
+    } else if (no_hari == 3) {
+        alert("SELASA");
+    } else if (no_hari == 4) {
+        alert("RABU");
+    } else if (no_hari == 5) {
+        alert("KAMIS");
+    } else if (no_hari == 6) {
+        alert("JUMAT");
+    } else if (no_hari == 7) {
+        alert("SABTU");
+    } else {
+        alert("Nomor hari tidak valid!");
+    }
+}
+
+//Soal Mid
+
+//Nomor 1
+{
+    const x = parseInt(prompt("Masukkan nilai x:"));
+    const y = parseInt(prompt("Masukkan nilai y:"));
+
+    if (x > y) {
+        alert(x + " adalah bilangan terbesar");
+    } else if (y > x) {
+        alert(y + " adalah bilangan terbesar");
+    } else {
+        alert("Kedua bilangan sama besar");
+    }
+}
+
+//Nomor 2
+{
+    const a = parseFloat(prompt("masukkan nilai a:"));
+    const b = parseFloat(prompt("masukkan nilai b:"));
+    const c = parseFloat(prompt("masukkan nilai c:"));
+
+    const D = (b * b) - (4 * a * c);
+
+    if (D > 0) {
+        alert("berbeda");
+    } else if (D == 0) {
+        alert("sama");
+    } else {
+        alert("imaginer");
+    }
+}
+
+//Nomor 3
+{
+    const uts = parseFloat(prompt("Masukkan nilai UTS:"));
+    const uas = parseFloat(prompt("Masukkan nilai UAS:"));
+    const tugas = parseFloat(prompt("Masukkan nilai Tugas:"));
+
+    const NA = (uts * 0.35) + (uas * 0.45) + (tugas * 0.20);
+
+    let hasil;
+
+    if (NA >= 80 && NA <= 100) {
+        hasil = "A";
+    } else if (NA >= 70 && NA < 80) {
+        hasil = "B";
+    } else if (NA >= 50 && NA < 70) {
+        hasil = "C";
+    } else if (NA >= 40 && NA < 50) {
+        hasil = "D";
+    } else if (NA < 40) {
+        hasil = "E";
+    } else {
+        hasil = "Nilai tidak valid";
+    }
+
+    alert("Nilai Akhir adalah = " + hasil);
+}
+
+//Nomor 4
+{
+    const x = parseInt(prompt("Masukkan nilai x:"));
+    const y = parseInt(prompt("Masukkan nilai y:"));
+    const z = parseInt(prompt("Masukkan nilai z:"));
+
+    if (x > y && x > z) {
+        alert(x + " adalah bilangan terbesar");
+    } else if (y > x && y > z) {
+        alert(y + " adalah bilangan terbesar");
+    } else {
+        alert(z + " adalah bilangan terbesar");
+    }
+}
+
+//Nomor 5
+{
+    const x = parseFloat(prompt("Masukkan nilai x:"));
+    const y = parseFloat(prompt("Masukkan nilai y:"));
+
+    if (x > 0 && y > 0) {
+        alert("Titik (" + x + ", " + y + ") berada di Kuadran I");
+    } else if (x < 0 && y > 0) {
+        alert("Titik (" + x + ", " + y + ") berada di Kuadran II");
+    } else if (x < 0 && y < 0) {
+        alert("Titik (" + x + ", " + y + ") berada di Kuadran III");
+    } else if (x > 0 && y < 0) {
+        alert("Titik (" + x + ", " + y + ") berada di Kuadran IV");
+    }
+}
+
+//Nomor 6
+{
+    const tanggal = parseInt(prompt("Masukkan tanggal:"));
+    const bulan = parseInt(prompt("Masukkan bulan (1-12):"));
+
+    let hariKe = tanggal;
+
+    switch (bulan) {
+        case 12: hariKe += 30; // November
+        case 11: hariKe += 31; // Oktober
+        case 10: hariKe += 30; // September
+        case 9:  hariKe += 31; // Agustus
+        case 8:  hariKe += 31; // Juli
+        case 7:  hariKe += 30; // Juni
+        case 6:  hariKe += 31; // Mei
+        case 5:  hariKe += 30; // April
+        case 4:  hariKe += 31; // Maret
+        case 3:  hariKe += 28; // Februari
+        case 2:  hariKe += 31; // Januari
+        case 1:  break;
+        default:
+            hariKe = -1;
+    }
+
+    if (hariKe == -1) {
+        alert("Bulan tidak valid!");
+    } else {
+        alert("Hari ke-" + hariKe);
+    }
+}
+
+//Soal expert
+
+//Nomor 1
+{
+    const masuk = parseInt(prompt("Mahir 1 - Masukkan jam masuk (1-12):"));
+    const keluar = parseInt(prompt("Mahir 1 - Masukkan jam keluar (1-12):"));
+
+    let lama;
+    if (keluar >= masuk) {
+        lama = keluar - masuk;
+    } else {
+        lama = (keluar + 12) - masuk;
+    }
+
+    alert("Lama Bekerja " + lama + " Jam");
+}
+
+//Nomor 2
+{
+    const masuk = parseInt(prompt("Mahir 2 - Masukkan jam masuk (1-12):"));
+    const keluar = parseInt(prompt("Mahir 2 - Masukkan jam keluar (1-12):"));
+
+    let lama;
+    if (keluar >= masuk) {
+        lama = keluar - masuk;
+    } else {
+        lama = (keluar + 12) - masuk;
+    }
+
+    let tarif;
+    if (lama <= 2) {
+        tarif = 1500;
+    } else {
+        tarif = 1500 + (lama - 2) * 1000;
+    }
+
+    alert("Lama Parkir " + lama + " Jam\nTarif Parkir: Rp " + tarif);
+}
+
+//Nomor 3
+{
+    const jamMulai = parseInt(prompt("Mahir 3 - Jam mulai (jam):"));
+    const menitMulai = parseInt(prompt("Mahir 3 - Jam mulai (menit):"));
+    const jamSelesai = parseInt(prompt("Mahir 3 - Jam selesai (jam):"));
+    const menitSelesai = parseInt(prompt("Mahir 3 - Jam selesai (menit):"));
+
+    const totalMulai = jamMulai * 60 + menitMulai;
+    let totalSelesai = jamSelesai * 60 + menitSelesai;
+
+    if (totalSelesai < totalMulai) {
+        totalSelesai += 12 * 60;
+    }
+
+    const lamaMenit = totalSelesai - totalMulai;
+    const jam = Math.floor(lamaMenit / 60);
+    const menit = lamaMenit % 60;
+
+    alert("Lama: " + lamaMenit + " menit\n= " + jam + " jam " + menit + " menit");
+}
+
+//Nomor 4
+{
+    let jam = parseInt(prompt("Mahir 4 - Masukkan jam:"));
+    let menit = parseInt(prompt("Mahir 4 - Masukkan menit:"));
+
+    menit = menit + 1;
+    if (menit == 60) {
+        menit = 0;
+        jam = jam + 1;
+    }
+
+    alert("Hasil setelah dinaikkan 1 menit: " + jam + " " + menit);
+}
+
+//Nomor 5
+{
+    const peserta = parseInt(prompt("Mahir 5 - Masukkan jumlah peserta:"));
+
+    let mobil = Math.floor(peserta / 7);
+    if (peserta % 7 > 0) {
+        mobil = mobil + 1;
+    }
+
+    alert("Jumlah mobil yang disediakan: " + mobil);
+}
+
+//Nomor 6
+{
+    const n = parseInt(prompt("Mahir 6 - Masukkan N hari yang akan datang:"));
+    const sisa = n % 7;
+    let hari;
+
+    switch (sisa) {
+        case 0: hari = "SENIN"; break;
+        case 1: hari = "SELASA"; break;
+        case 2: hari = "RABU"; break;
+        case 3: hari = "KAMIS"; break;
+        case 4: hari = "JUMAT"; break;
+        case 5: hari = "SABTU"; break;
+        case 6: hari = "MINGGU"; break;
+    }
+
+    alert(n + " hari lagi adalah hari " + hari);
+}
+
+//Nomor 7
+{
+    const n = parseInt(prompt("Mahir 7 - Masukkan bilangan (1-99):"));
+    const satuan = ["", "satu", "dua", "tiga", "empat", "lima", "enam", "tujuh", "delapan", "sembilan"];
+
+    let kalimat;
+
+    if (n < 1 || n > 99 || isNaN(n)) {
+        kalimat = "Bilangan tidak valid!";
+    } else if (n < 10) {
+        kalimat = satuan[n];
+    } else if (n == 10) {
+        kalimat = "sepuluh";
+    } else if (n == 11) {
+        kalimat = "sebelas";
+    } else if (n < 20) {
+        kalimat = satuan[n - 10] + " belas";
+    } else {
+        const puluhan = Math.floor(n / 10);
+        const sisa = n % 10;
+        kalimat = satuan[puluhan] + " puluh";
+        if (sisa > 0) {
+            kalimat = kalimat + " " + satuan[sisa];
+        }
+    }
+
+    alert(kalimat.toUpperCase());
+}
+</script>
+</body>
+</html>

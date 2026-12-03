@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dasar Perulangan</title>
+</head>
+<body>
+<script>
+
+// DASAR
+
+// Nomor 1
+{
+    const n1 = parseInt(prompt("Masukkan nilai n:"));
+    if (n1 >= 1) {
+        for (let i = 1; i <= n1; i++) {
+            document.write(i + " ");
+        }
+    } else {
+        document.write("Nilai n harus minimal 1!");
+    }
+}
+
+// Nomor 2
+{
+    const batasAwal = parseInt(prompt("Masukkan batas awal:"));
+    const batasAkhir = parseInt(prompt("Masukkan batas akhir:"));
+
+    if (batasAwal > 0 && batasAwal <= batasAkhir) {
+        let i = batasAwal;
+        while (i <= batasAkhir) {
+            document.write(i + " ");
+            i++;
+        }
+    } else {
+        document.write("Batas bilangan tidak valid!");
+    }
+}
+
+// Nomor 3
+{
+    const awal = parseInt(prompt("Masukkan batas awal:"));
+    const akhir = parseInt(prompt("Masukkan batas akhir:"));
+
+    if (awal <= akhir) {
+        for (let i = awal; i <= akhir; i++) {
+            if (i % 2 != 0) {
+                document.write(i + " ");
+            }
+        }
+    } else {
+        document.write("Batas awal tidak boleh lebih besar!");
+    }
+}
+
+// Nomor 4
+{
+    const awal5 = parseInt(prompt("Masukkan batas awal:"));
+    const akhir5 = parseInt(prompt("Masukkan batas akhir:"));
+
+    if (awal5 <= akhir5) {
+        let i = awal5;
+        do {
+            if (i % 5 == 0) {
+                document.write(i + " ");
+            }
+            i++;
+        } while (i <= akhir5);
+    } else {
+        document.write("Batas awal tidak boleh lebih besar!");
+    }
+}
+
+
+// MENENGAH
+
+// Nomor 1
+{
+    const batasAwal = parseInt(prompt("Masukkan batas awal:"));
+    const batasAkhir = parseInt(prompt("Masukkan batas akhir:"));
+    let jumlahGanjil = 0;
+
+    for (let i = batasAwal; i <= batasAkhir; i++) {
+        if (i % 2 != 0) {
+            jumlahGanjil++;
+        }
+    }
+
+    alert("Banyak bilangan ganjil = " + jumlahGanjil);
+}
+
+// Nomor 2
+{
+    const awal = parseInt(prompt("Masukkan batas awal:"));
+    const akhir = parseInt(prompt("Masukkan batas akhir:"));
+    let total = 0;
+    let deret = "";
+
+    for (let i = awal; i <= akhir; i++) {
+        if (i % 2 != 0) {
+            total += i;
+            deret += i + " + ";
+        }
+    }
+
+    if (deret != "") {
+        deret = deret.substring(0, deret.length - 3);
+    }
+
+    alert("Deret = " + deret + "\nJumlah deret = " + total);
+}
+
+// Nomor 3
+{
+    const n = parseInt(prompt("Masukkan banyak bilangan:"));
+    let jumlah = 0;
+
+    if (n > 0) {
+        for (let i = 1; i <= n; i++) {
+            const angka = parseFloat(prompt("Masukkan bilangan ke-" + i + ":"));
+            jumlah += angka;
+        }
+
+        const rataRata = jumlah / n;
+        alert("Jumlah bilangan = " + jumlah + "\nRata-rata = " + rataRata);
+    } else {
+        alert("Banyak bilangan harus lebih dari 0!");
+    }
+}
+
+// Nomor 4
+{
+    let pilihan;
+    do {
+        pilihan = prompt(
+            "MENU UTAMA\n" +
+            "[1] Luas Segitiga\n" +
+            "[2] Luas Persegi Panjang\n" +
+            "[3] Exit\n\n" +
+            "Masukkan pilihan:"
+        );
+
+        if (pilihan == "1") {
+            const alas = parseFloat(prompt("Masukkan alas segitiga:"));
+            const tinggi = parseFloat(prompt("Masukkan tinggi segitiga:"));
+            const luas = 0.5 * alas * tinggi;
+            alert("Luas Segitiga = " + luas);
+        } else if (pilihan == "2") {
+            const panjang = parseFloat(prompt("Masukkan panjang:"));
+            const lebar = parseFloat(prompt("Masukkan lebar:"));
+            const luas = panjang * lebar;
+            alert("Luas Persegi Panjang = " + luas);
+        } else if (pilihan == "3") {
+            alert("Program selesai!");
+        } else if (pilihan != null) {
+            alert("Pilihan tidak tersedia!");
+        }
+    } while (pilihan != "3" && pilihan != null);
+}
+
+
+// MAHIR
+
+// Nomor 1
+{
+    const n = parseInt(prompt("Masukkan nilai n:"));
+    if (n >= 0) {
+        let faktorial = 1;
+        for (let i = 1; i <= n; i++) {
+            faktorial *= i;
+        }
+        alert(n + "! = " + faktorial);
+    } else {
+        alert("Nilai n harus lebih besar atau sama dengan 0!");
+    }
+}
+
+// Nomor 2
+{
+    const angka = parseInt(prompt("Masukkan nilai n:"));
+    if (angka >= 0) {
+        let hasil = 1;
+        let proses = "";
+
+        for (let i = angka; i >= 1; i--) {
+            hasil *= i;
+            proses += i;
+            if (i > 1) {
+                proses += " * ";
+            }
+        }
+
+        if (angka == 0) {
+            proses = "1";
+        }
+
+        alert(angka + "! = " + proses + " = " + hasil);
+    } else {
+        alert("Nilai n harus lebih besar atau sama dengan 0!");
+    }
+}
+
+// Nomor 3
+{
+    const banyak = parseInt(prompt("Masukkan jumlah deret Fibonacci:"));
+    if (banyak > 0) {
+        let a = 0;
+        let b = 1;
+        let deret = "";
+
+        for (let i = 1; i <= banyak; i++) {
+            deret += a + " ";
+            let berikutnya = a + b;
+            a = b;
+            b = berikutnya;
+        }
+
+        alert("Deret Fibonacci:\n" + deret);
+    } else {
+        alert("Jumlah deret harus lebih dari 0!");
+    }
+}
+
+// Nomor 4
+{
+    const bil1 = parseInt(prompt("Masukkan bilangan a:"));
+    const bil2 = parseInt(prompt("Masukkan bilangan b:"));
+
+    if (bil1 > 0 && bil2 > 0) {
+        let a = bil1;
+        let b = bil2;
+
+        while (b != 0) {
+            let sisa = a % b;
+            a = b;
+            b = sisa;
+        }
+
+        alert("FPB dari " + bil1 + " dan " + bil2 + " adalah " + a);
+    } else {
+        alert("Masukkan bilangan positif!");
+    }
+}
+
+// Nomor 5
+{
+    let suaraRamona = 0;
+    let suaraMuhidin = 0;
+    let pilihan;
+
+    do {
+        pilihan = prompt(
+            "KANDIDAT KETUA KELAS\n" +
+            "[1] Ramona\n" +
+            "[2] Muhidin\n" +
+            "[3] Cetak Rekap (Khusus Panitia)\n\n" +
+            "Masukkan pilihan (0 untuk keluar):"
+        );
+
+        if (pilihan == "1") {
+            suaraRamona++;
+            alert("Suara berhasil diberikan kepada Ramona!");
+        } else if (pilihan == "2") {
+            suaraMuhidin++;
+            alert("Suara berhasil diberikan kepada Muhidin!");
+        } else if (pilihan == "3") {
+            const username = prompt("Masukkan username panitia:");
+            const password = prompt("Masukkan password panitia:");
+
+            if (username == "admin" && password == "12345") {
+                alert(
+                    "HASIL REKAPITULASI SUARA\n\n" +
+                    "Ramona: " + suaraRamona + " suara\n" +
+                    "Muhidin: " + suaraMuhidin + " suara\n\n" +
+                    "Total suara: " + (suaraRamona + suaraMuhidin)
+                );
+            } else {
+                alert("Username atau password salah!");
+            }
+        } else if (pilihan != "0" && pilihan != null) {
+            alert("Pilihan tidak tersedia!");
+        }
+
+    } while (pilihan != "0" && pilihan != null);
+}
+
+// Nomor 6
+{
+    const jenis = prompt(
+        "PILIH POLA BINTANG\n" +
+        "1. Segitiga bintang\n" +
+        "2. Diagonal\n" +
+        "3. Belah ketupat\n" +
+        "4. Nol dan bintang\n\n" +
+        "Masukkan pilihan:"
+    );
+
+    const nPola = parseInt(prompt("Masukkan nilai n:"));
+    let pola = "";
+
+    if (nPola > 0) {
+        if (jenis == "1") {
+            for (let i = 1; i <= nPola; i++) {
+                for (let j = 1; j <= nPola; j++) {
+                    if (j <= i) {
+                        pola += "* ";
+                    } else {
+                        pola += "  ";
+                    }
+                }
+                pola += "\n";
+            }
+        } else if (jenis == "2") {
+            for (let i = 1; i <= nPola; i++) {
+                for (let j = 1; j <= nPola; j++) {
+                    if (j < i) {
+                        pola += "0 ";
+                    } else if (j == i) {
+                        pola += "* ";
+                    }
+                }
+                pola += "\n";
+            }
+        } else if (jenis == "3") {
+            if (nPola % 2 == 0) {
+                alert("Untuk pola ini, n harus ganjil!");
+            } else {
+                for (let i = 1; i <= nPola; i++) {
+                    for (let j = 1; j <= nPola; j++) {
+                        if (j == i || j == nPola - i + 1) {
+                            pola += "* ";
+                        } else {
+                            pola += "0 ";
+                        }
+                    }
+                    pola += "\n";
+                }
+            }
+        } else if (jenis == "4") {
+            if (nPola < 3) {
+                alert("Nilai n harus minimal 3!");
+            } else {
+                for (let i = 1; i <= nPola; i++) {
+                    for (let j = 1; j <= nPola - i + 2; j++) {
+                        pola += "0";
+                    }
+                    for (let j = 1; j <= (2 * i - 1); j++) {
+                        pola += "*";
+                    }
+                    pola += "\n";
+                }
+            }
+        } else {
+            alert("Pilihan pola tidak tersedia!");
+        }
+
+        if (pola != "") {
+            alert("HASIL POLA:\n\n" + pola);
+        }
+    } else {
+        alert("Nilai n harus lebih dari 0!");
+    }
+}
+</script>
+</body>
+</html>

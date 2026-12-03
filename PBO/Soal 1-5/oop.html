@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+          //PEWARISAN
+          // 1
+        //   class Employe{
+        //     sayHello(name){
+        //         console.log(`hai nama aku ${name}, dan dia ${this.firstname}`);
+        //     }
+        //   }
+
+        //   class Manager extends Employe{
+
+        //   }
+
+        //   const jibril = new Manager();
+        //   jibril.firstname = "jibril";
+        //   jibril.sayHello("joril");
+
+        // class Animal{
+        //     constructor(name,sound){
+        //         this.name = name;
+        //         this.sound = sound;
+        //     }
+
+        //     makeSound(){
+                
+        //     }
+        // }
+
+        // class Dog extends Animal{
+        //     constructor(name,sound,breed ){
+        //         super(name,sound);
+        //         this.breed = breed;
+        //     }
+        //     makeSound(){
+        //         console.log(`${this.breed} bersuara ${this.sound}`);
+        //     }
+        // }
+        //     const oreo = new Dog("oreo", "guguk", "husky");
+        //     oreo.makeSound();
+
+    // SOAL 2
+    //     class Book {
+    //     constructor(title, author, year) {
+    //         this.title = title;
+    //         this.author = author;
+    //         this.year = year;
+    //     }
+
+    //     bookDetails() {
+    //         console.log(`Judul: ${this.title}, Penulis: ${this.author}, Tahun: ${this.year}`);
+    //     }
+    //     }
+    //     class Ebook extends Book {
+    //     constructor(title, author, year, harga) {
+    //         super(title, author, year); 
+    //         this.harga = harga;        
+    //     }
+
+    //     bookDetails() {
+    //         console.log(
+    //         `Judul: ${this.title}, Penulis: ${this.author}, Tahun: ${this.year}, Harga: Rp${this.harga}`
+    //         );
+    //     }
+    //     }
+
+    //     const ebook1 = new Ebook("Ketika cinta bertasbih", "jibril", 2025, 75000);
+    //     ebook1.bookDetails();
+
+    //3
+        // class employee {
+        //     constructor(nama, gaji) {
+        //         this.nama = nama;
+        //         this.gaji = gaji;
+        //     }
+
+        //     hitungGajiTahunan() {
+        //         return this.gaji * 12;
+        //     }
+        // }
+
+        // class manager extends employee {
+        //     constructor(nama, gaji, departemen) {
+        //         super(nama, gaji);
+        //         this.departemen = departemen;
+        //     }
+
+        //     hitungGajiTahunan() {
+        //         const hitungGaji = super.hitungGajiTahunan();
+        //         const bonus = 0.1 * hitungGaji;
+        //         const total = hitungGaji + bonus;
+
+        //         return total;
+        //     }
+        // }
+
+        // const jibril = new manager('jibril', 1000000, 'kepo');
+
+        // console.log(`nama pegawai : ${jibril.nama}`);
+        // console.log(`departemen : ${jibril.departemen}`);
+        // console.log(`gaji pokok : ${jibril.gaji}`);
+        // console.log(`gaji tahunan : ${jibril.hitungGajiTahunan()}`);
+    //4
+            //     class Produk {
+            //     constructor(idProduk, name, price) {
+            //         this.idProduk = idProduk;
+            //         this.name = name;
+            //         this.price = price;
+            //     }
+
+            //     tottalharga(kuantitas) {
+            //         return this.price * kuantitas;
+            //     }
+            // }
+
+            // class ElektronikProduk extends Produk {
+            //     constructor(idProduk, name, price, masaGaransi) {
+            //         super(idProduk, name, price);
+            //         this.masaGaransi = masaGaransi;
+            //     }
+
+            //     tottalharga(kuantitas) {
+            //         const harga = super.tottalharga(kuantitas);
+            //         const hargaTotal = harga + this.masaGaransi;
+            //         return hargaTotal;
+            //     }
+            // }
+
+            // const laptop = new ElektronikProduk(1, "laptop", 130000, 12);
+            // console.log(`harga ${laptop.name} dengan masa garansi adalah ${laptop.tottalharga(2)}`);
+
+            // class BankAccount{
+            //     constructor( nomorRekening,namaNasabah,saldo){
+            //         this.nomorRekening = nomorRekening;
+            //         thsi.namaNasabah = namaNasabah;
+            //         this.saldo;
+            //     }
+            //     setor(jumlah){
+            //         return this.saldo = this.saldo + jumlah;
+            //     }
+
+            //     tarik(jumlah){
+
+            //         if (jumlah < this.saldo){
+            //             console.log("saldo tidak cukup");
+            //         }else{
+                        
+            //         }
+            //         return this.saldo = this.saldo - jumlah;
+            //     }
+            //     transfer(jumlah,penerima){
+            //         return this.saldo = this.saldo - jumlah;
+            //         penerima.setor(jumlah)
+            //     }
+            // }
+
+            class cetakNama {
+                _name;
+
+                constructor(name) {
+                    this._name = name;
+                }
+
+                get name() {
+                    return this._name;
+                }
+
+                set name(value) {
+                    this._name = value;
+                }
+            }
+            
+                 let nama1 = new cetakNama("jibril");
+                 console.log(${nama1.name});
+                 nama1.name = "jibril";
+                console.log(${nama1.name});
+
+
+
+
+
+            
+
+
+
+            </script>
+</body>
+</html>
