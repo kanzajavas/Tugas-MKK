@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naruto Battle Arena</title>
+</head>
+<body>
+    <script src="naruto.js">
+
+        
+const pesan = [];
+
+function cetak(teks) { pesan.push(teks); }
+
+function tampilkanPesan() {
+    if (!pesan.length) return;
+    alert(pesan.join("\n"));
+    pesan.length = 0;
+}
+
+function input(pertanyaan) {
+    tampilkanPesan();
+    return prompt(pertanyaan);
+}
+
+function batalkan() {
+    cetak("Permainan dibatalkan.");
+    tampilkanPesan();
+}
+
+// CLASS KARAKTER
+class Karakter {
+    constructor(nama, jurus, damage) {
+        this.nama = nama;
+        this.kekuatan = 100;
+        this.jurus = jurus;
+        this.damage = damage;
+    }
+
+    // Method menyerang
+    serang(target, targetBertahan) {
+        let damageDiterima = this.damage;
+
+        if (targetBertahan) {
+            damageDiterima = Math.floor(this.damage * 0.5);
+
+            cetak("\n" + target.nama + " berhasil menahan serangan!");
+            cetak("Damage berkurang 50%!");
+        }
+
+        target.kekuatan = Math.max(0, target.kekuatan - damageDiterima);
+        this.kekuatan = Math.max(0, this.kekuatan - 5);
+
+        cetak("\n" + this.nama + " menggunakan " + this.jurus);
+        cetak("Damage ke lawan: " + damageDiterima);
+        cetak("HP " + this.nama + " berkurang 5 karena memakai jurus.");
+        cetak("Sisa HP " + this.nama + ": " + this.kekuatan);
+        cetak("Sisa HP " + target.nama + ": " + target.kekuatan);
+    }
+
+    // Method bertahan
+    bertahan() {
+        cetak(this.nama + " memilih bertahan!");
+    }
+
+    // Method menampilkan informasi
+    tampilkanInfo() {
+        cetak(`${this.nama} | HP: ${this.kekuatan} | Jurus: ${this.jurus}`);
+    }
+}
+
+// MEMBUAT 5 KARAKTER
+const daftarKarakter = [
+    new Karakter("Naruto", "Rasengan", 215),
+    new Karakter("Sasuke", "Chidori", 30),
+    new Karakter("Sakura", "Cherry Blossom Impact", 20),
+    new Karakter("Kakashi", "Raikiri", 28),
+    new Karakter("Itachi", "Amaterasu", 32),
+];
+
+// MENAMPILKAN DAFTAR KARAKTER
+function tampilkanKarakter() {
+    const daftar = daftarKarakter.map((karakter, index) =>
+        `${index + 1}. ${karakter.nama} | HP: 100 | Jurus: ${karakter.jurus} | Damage: ${karakter.damage}`
+    ).join("\n");
+    cetak("\n===== PILIH KARAKTER =====\n" + daftar);
+}
+
+// MEMILIH KARAKTER
+function pilihKarakter(nomorPlayer, karakterTerpakai) {
+    while (true) {
+        tampilkanKarakter();
+
+        const pilihan = input(
+            "\nPlayer " + nomorPlayer + ", pilih karakter (1-5): "
+        );
+
+        if (pilihan === null) {
+            return null;
+        }
+
+        const index = Number(pilihan) - 1;
+
+        if (
+            Number.isInteger(index) &&
+            index >= 0 &&
+            index < daftarKarakter.length
+        ) {
+            if (karakterTerpakai.includes(index)) {
+                cetak("Karakter sudah dipilih Player lain!");
+            } else {
+                return daftarKarakter[index];
+            }
+        } else {
+            cetak("Pilihan tidak valid!");
+        }
+    }
+}
+
+// MENAMPILKAN STATUS PERTARUNGAN
+function tampilkanStatus(player1, player2) {
+    cetak("\n========== STATUS PERTARUNGAN ==========");
+    player1.tampilkanInfo();
+    player2.tampilkanInfo();
+    cetak("=========================================");
+}
+
+// MEMILIH AKSI
+function pilihAksi(player) {
+    while (true) {
+        cetak("\nGiliran memilih aksi: " + player.nama);
+        cetak("1. Menyerang");
+        cetak("2. Bertahan");
+
+        const pilihan = input("Pilih aksi (1/2): ");
+
+        if (pilihan === null) {
+            return null;
+        }
+
+        if (pilihan === "1") return "serang";
+        if (pilihan === "2") return "bertahan";
+        cetak("Pilihan tidak valid!");
+    }
+}
+
+// buat jalanin gamenya
+function mulaiGame() {
+    cetak("==================================");
+    cetak("       NARUTO BATTLE ARENA");
+    cetak("==================================");
+    cetak("         GAME 2 PLAYER");
+    cetak("==================================");
+
+    // Pemilihan karakter
+    const karakterTerpakai = [];
+
+    const player1 = pilihKarakter(1, karakterTerpakai);
+    if (player1 === null) {
+        batalkan();
+        return;
+    }
+
+    karakterTerpakai.push(daftarKarakter.indexOf(player1));
+
+    const player2 = pilihKarakter(2, karakterTerpakai);
+    if (player2 === null) {
+        batalkan();
+        return;
+    }
+
+    cetak("\n========== PERTARUNGAN DIMULAI ==========");
+    cetak("Player 1: " + player1.nama);
+    cetak("Player 2: " + player2.nama);
+
+    let ronde = 1;
+
+    // PERULANGAN RONDE
+    while (player1.kekuatan > 0 && player2.kekuatan > 0) {
+        cetak("\n\n========== RONDE " + ronde + " ==========");
+
+        tampilkanStatus(player1, player2);
+
+        // Kedua pemain memilih aksi
+        cetak("\n========== PEMILIHAN AKSI ==========");
+
+        const aksi1 = pilihAksi(player1);
+        if (aksi1 === null) {
+            batalkan();
+            return;
+        }
+
+        const aksi2 = pilihAksi(player2);
+        if (aksi2 === null) {
+            batalkan();
+            return;
+        }
+
+        // Memproses aksi Player 1
+        cetak("\n========== HASIL PERTARUNGAN ==========");
+
+        if (aksi1 === "serang") {
+            player1.serang(player2, aksi2 === "bertahan");
+        } else {
+            player1.bertahan();
+        }
+
+        // Memproses aksi Player 2
+        if (aksi2 === "serang") {
+            player2.serang(player1, aksi1 === "bertahan");
+        } else {
+            player2.bertahan();
+        }
+
+        ronde++;
+    }
+
+    // MENENTUKAN PEMENANG
+    cetak("\n========== GAME SELESAI ==========");
+
+    if (player1.kekuatan <= 0 && player2.kekuatan <= 0) {
+        cetak("PERTARUNGAN BERAKHIR SERI!");
+    } else if (player1.kekuatan <= 0) {
+        cetak("PEMENANG: PLAYER 2");
+        cetak(player2.nama + " berhasil memenangkan pertarungan!");
+    } else {
+        cetak("PEMENANG: PLAYER 1");
+        cetak(player1.nama + " berhasil memenangkan pertarungan!");
+    }
+
+    cetak("\n========== HASIL AKHIR ==========");
+    tampilkanStatus(player1, player2);
+    tampilkanPesan();
+}
+
+// MENJALANKAN PROGRAM
+mulaiGame();
+
+    </script>
+</body>
+</html>
