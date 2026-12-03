@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Function - Kalkulator</title>
+</head>
+<body>
+<script>
+// ===== KALKULATOR (memakai function untuk setiap operasi) =====
+
+// fungsi-fungsi operasi hitung
+function tambah(a, b) {
+    return a + b;
+}
+
+function kurang(a, b) {
+    return a - b;
+}
+
+function kali(a, b) {
+    return a * b;
+}
+
+function bagi(a, b) {
+    if (b === 0) {
+        return "Error: pembagian dengan nol tidak bisa dilakukan!";
+    }
+    return a / b;
+}
+
+function modulus(a, b) {
+    if (b === 0) {
+        return "Error: modulus dengan nol tidak bisa dilakukan!";
+    }
+    return a % b;
+}
+
+// menu utama memakai do-while supaya bisa menghitung berkali-kali
+let pilihan;
+
+do {
+    pilihan = parseInt(prompt(
+        "KALKULATOR\n" +
+        "[1] Penjumlahan (+)\n" +
+        "[2] Pengurangan (-)\n" +
+        "[3] Perkalian (*)\n" +
+        "[4] Pembagian (/)\n" +
+        "[5] Modulus (%)\n" +
+        "[6] Keluar\n" +
+        "Masukkan pilihan No.:"
+    ));
+
+    if (pilihan >= 1 && pilihan <= 5) {
+        const a = parseFloat(prompt("Masukkan angka pertama:"));
+        const b = parseFloat(prompt("Masukkan angka kedua:"));
+        let hasil;
+
+        if (pilihan === 1) {
+            hasil = tambah(a, b);
+            alert(a + " + " + b + " = " + hasil);
+        } else if (pilihan === 2) {
+            hasil = kurang(a, b);
+            alert(a + " - " + b + " = " + hasil);
+        } else if (pilihan === 3) {
+            hasil = kali(a, b);
+            alert(a + " * " + b + " = " + hasil);
+        } else if (pilihan === 4) {
+            alert(a + " / " + b + " = " + bagi(a, b));
+        } else {
+            alert(a + " % " + b + " = " + modulus(a, b));
+        }
+    } else if (pilihan === 6) {
+        alert("Program selesai. Terima kasih.");
+    } else {
+        alert("Pilihan tidak valid, coba lagi.");
+    }
+} while (pilihan !== 6);
+</script>
+</body>
+</html>

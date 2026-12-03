@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Function - Menu (Segitiga, Keliling Lingkaran, Bilangan Prima)</title>
+</head>
+<body>
+<script>
+ 
+// fungsi 1: menghitung luas segitiga
+function luasSegitiga(alas, tinggi) {
+    return 0.5 * alas * tinggi;
+}
+
+// fungsi 2: menghitung keliling lingkaran
+function kelilingLingkaran(jariJari) {
+    return 2 * Math.PI * jariJari;
+}
+
+// fungsi 3: mengecek apakah n bilangan prima
+function isPrima(n) {
+    if (n < 2) return false;
+    for (let i = 2; i * i <= n; i++) {
+        if (n % i === 0) return false;
+    }
+    return true;
+}
+
+// menu utama memakai do-while
+let pilihan;
+
+do {
+    pilihan = parseInt(prompt(
+        "MENU UTAMA:\n" +
+        "[1] Luas Segitiga\n" +
+        "[2] Keliling Lingkaran\n" +
+        "[3] Cek Bilangan Prima\n" +
+        "[4] Exit\n" +
+        "Masukkan pilihan No.:"
+    ));
+
+    if (pilihan === 1) {
+        const alas = parseFloat(prompt("Luas Segitiga - Masukkan alas:"));
+        const tinggi = parseFloat(prompt("Luas Segitiga - Masukkan tinggi:"));
+        alert("Luas Segitiga (alas " + alas + ", tinggi " + tinggi + ") = " + luasSegitiga(alas, tinggi));
+    } else if (pilihan === 2) {
+        const r = parseFloat(prompt("Keliling Lingkaran - Masukkan jari-jari:"));
+        alert("Keliling Lingkaran (jari-jari " + r + ") = " + kelilingLingkaran(r).toFixed(2));
+    } else if (pilihan === 3) {
+        const n = parseInt(prompt("Cek Bilangan Prima - Masukkan bilangan:"));
+        if (isPrima(n)) {
+            alert(n + " adalah bilangan PRIMA");
+        } else {
+            alert(n + " BUKAN bilangan prima");
+        }
+    } else if (pilihan === 4) {
+        alert("Program selesai. Terima kasih.");
+    } else {
+        alert("Pilihan tidak valid, coba lagi.");
+    }
+} while (pilihan !== 4);
+</script>
+</body>
+</html>
